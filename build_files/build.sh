@@ -8,24 +8,29 @@ cp -avf "/ctx/system_files"/. /
 
 ### Install packages
 
-# Optional: Enable COPR for newer Hyprland packages
-dnf5 -y copr enable sdegler/hyprland
-
 # Packages can be installed from any enabled yum repo on the image.
 # RPMfusion repos are available by default in ublue main images
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
-# this installs a package from fedora repos
+# Standard Fedora packages
 dnf5 install -y \
     niri \
     dms \
-    hyprland \
-    xdg-desktop-portal-hyprland \
-    hyprpolkitagent \
     kitty
 
+# Hyprland via COPR
+dnf5 -y copr enable sdegler/hyprland
+dnf5 install -y \
+    hyprland \
+    xdg-desktop-portal-hyprland \
+    hyprpolkitagent
 dnf5 -y copr disable sdegler/hyprland
+
+# Ghostty via COPR
+dnf5 -y copr enable scottames/ghostty
+dnf5 install -y ghostty
+dnf5 -y copr disable scottames/ghostty
 
 
 # Use a COPR Example:
