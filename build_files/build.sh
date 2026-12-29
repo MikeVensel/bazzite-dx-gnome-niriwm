@@ -25,8 +25,11 @@ dnf5 install -y \
 # Disabling it also disables the duxlabs/dux-repo coprdep repo that supplies
 # quickshell and dux-qt-runtime (needed by dms 2.2.x).
 dnf5 -y copr enable duxlabs/dms
+# matugen is only a weak dep of dms, and without it DMS hides its app and
+# browser theming settings, so install it explicitly.
 dnf5 install -y \
-    dms
+    dms \
+    matugen
 dnf5 -y copr disable duxlabs/dms
 
 # Hyprland via COPR
