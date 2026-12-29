@@ -24,7 +24,8 @@ dnf5 -y copr enable sdegler/hyprland
 dnf5 install -y \
     hyprland \
     xdg-desktop-portal-hyprland \
-    hyprpolkitagent
+    hyprpolkitagent \
+    hyprland-guiutils
 dnf5 -y copr disable sdegler/hyprland
 
 # Ghostty via COPR
