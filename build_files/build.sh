@@ -20,15 +20,14 @@ dnf5 install -y \
 
 # DMS via upstream COPR (Fedora's DankMaterialShell is stuck at 1.4.4,
 # whose lock screen breaks fingerprint auth; fixed upstream in 1.4.5).
-# Pinned so rebuilds don't drift; bump deliberately and test the lock screen.
-# As of 2026-12, dms 2.2.x needs dux-qt-runtime, which no repo provides yet.
-# Disabling this COPR also disables the avengemedia/danklinux coprdep repo
-# that supplies quickshell.
-dnf5 -y copr enable avengemedia/dms
+# Unpinned: each rebuild takes the latest dms from the COPR.
+# The COPR moved from avengemedia/dms to duxlabs/dms (`dms migrate dux`).
+# Disabling it also disables the duxlabs/dux-repo coprdep repo that supplies
+# quickshell and dux-qt-runtime (needed by dms 2.2.x).
+dnf5 -y copr enable duxlabs/dms
 dnf5 install -y \
-    dms-2.1.2 \
-    dms-cli-2.1.2
-dnf5 -y copr disable avengemedia/dms
+    dms
+dnf5 -y copr disable duxlabs/dms
 
 # Hyprland via COPR
 dnf5 -y copr enable sdegler/hyprland
